@@ -449,13 +449,48 @@ html[data-theme="amoled"] .toggle-btn { box-shadow: 0 4px 18px rgba(255, 255, 25
     border-radius: 18px;
     box-shadow: 0 18px 50px rgba(var(--shade), 0.35);
     backdrop-filter: blur(30px);
+    overflow: hidden;
     z-index: 200;
 }
 
 .lang-menu {
-    width: 210px;
-    max-height: 360px;
+    width: 218px;
+}
+
+.lang-menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: 300px;
     overflow-y: auto;
+    overflow-x: hidden;
+    padding-inline-end: 2px;
+}
+
+.lang-menu-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.lang-menu-list::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 4px 0;
+}
+
+.lang-menu-list::-webkit-scrollbar-thumb {
+    background: rgba(var(--fg), 0.22);
+    border-radius: 99px;
+}
+
+html[data-theme="light"] .lang-menu-list::-webkit-scrollbar-thumb {
+    background: rgba(15, 23, 42, 0.22);
+}
+
+html.no-flex-gap .lang-menu-list {
+    gap: 0 !important;
+}
+
+html.no-flex-gap .lang-menu-list > * + * {
+    margin-top: 2px;
 }
 
 .theme-picker.open .theme-menu,

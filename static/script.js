@@ -182,6 +182,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     initTabs();
     initWindowControls();
     initWaveCanvas();
+    if (typeof enhanceAllCustomSelects === 'function') enhanceAllCustomSelects(document);
 
     try {
         const res = await fetch('/api/init');
@@ -264,6 +265,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         startMeterPolling();
+        if (typeof maybeAutoOpenTutorial === 'function') maybeAutoOpenTutorial(data);
     } catch (e) {
         console.error("Initialization error:", e);
     }
@@ -294,8 +296,8 @@ function initTabs() {
 // Global removal of focus outlines on buttons and tabs
 document.addEventListener('mouseup', () => {
     setTimeout(() => {
-        if (document.activeElement && 
-            document.activeElement.tagName !== 'INPUT' && 
+        if (document.activeElement &&
+            document.activeElement.tagName !== 'INPUT' &&
             document.activeElement.tagName !== 'TEXTAREA') {
             document.activeElement.blur();
         }
@@ -365,9 +367,14 @@ function populateDrivers() {
         driverSelect.appendChild(opt);
     });
 
-    driverSelect.addEventListener('change', (e) => {
-        updateDevices(parseInt(e.target.value));
-    });
+    if (!driverSelect.dataset.bound) {
+        driverSelect.dataset.bound = '1';
+        driverSelect.addEventListener('change', (e) => {
+            updateDevices(parseInt(e.target.value));
+            scheduleLiveApplyIfRunning();
+        });
+    }
+    if (typeof refreshAllCustomSelects === 'function') refreshAllCustomSelects();
 }
 
 let saveConfigTimeout = null;
@@ -549,6 +556,25 @@ function updateDevices(apiIndex) {
     }
 
     updateRoutingGuide();
+    if (typeof refreshAllCustomSelects === 'function') refreshAllCustomSelects();
+}
+
+function getResolvedTargetMicName() {
+    const selectedOutputOpt = outputSelect && outputSelect.selectedIndex >= 0 ? outputSelect.options[outputSelect.selectedIndex] : null;
+    const outName = selectedOutputOpt && selectedOutputOpt.textContent ? selectedOutputOpt.textContent.trim() : "";
+    const isPlaceholder = !outName || outName === t('devices.select_driver_first') || outName === "Select Driver First";
+    const hasValidOut = outputSelect && outputSelect.value !== "" && outputSelect.options.length > 0 && !isPlaceholder;
+    if (!hasValidOut) {
+        return "CABLE Output (VB-Audio Virtual Cable)";
+    }
+    const outLow = outName.toLowerCase();
+    if (outLow.includes("cable input") || outLow.includes("soundx router") || outLow.includes("vb-cable")) {
+        return "CABLE Output (VB-Audio Virtual Cable)";
+    }
+    if (outLow.includes("sonar")) {
+        return "SteelSeries Sonar - Microphone";
+    }
+    return outName;
 }
 
 function updateRoutingGuide(persist = true) {
@@ -579,15 +605,8 @@ function updateRoutingGuide(persist = true) {
     }
 
     // Calculate corresponding Discord / Voice Recorder Microphone name
-    let targetDiscordMic = "CABLE Output (VB-Audio Virtual Cable)";
+    const targetDiscordMic = getResolvedTargetMicName();
     const outLow = outName.toLowerCase();
-    if (outLow.includes("cable input") || outLow.includes("soundx router") || outLow.includes("vb-cable")) {
-        targetDiscordMic = "CABLE Output (VB-Audio Virtual Cable)";
-    } else if (outLow.includes("sonar")) {
-        targetDiscordMic = "SteelSeries Sonar - Microphone";
-    } else if (hasValidOut && outName) {
-        targetDiscordMic = outName;
-    }
 
     // Update banner with active target microphone
     if (soundxBannerText) {
@@ -599,8 +618,8 @@ function updateRoutingGuide(persist = true) {
     // Detect feedback loop hazard
     const inLow = inName.toLowerCase();
     const isLoop = (inLow.includes("cable output") && outLow.includes("cable input")) ||
-                   (inLow.includes("soundx router out") && outLow.includes("soundx router in")) ||
-                   (inLow.includes("vb-cable") && outLow.includes("vb-cable"));
+        (inLow.includes("soundx router out") && outLow.includes("soundx router in")) ||
+        (inLow.includes("vb-cable") && outLow.includes("vb-cable"));
     if (loopAlertBanner) {
         loopAlertBanner.style.display = isLoop ? "flex" : "none";
     }
@@ -614,11 +633,13 @@ function updateRoutingGuide(persist = true) {
 if (inputSelect) {
     inputSelect.addEventListener('change', () => {
         updateRoutingGuide();
+        scheduleLiveApplyIfRunning();
     });
 }
 if (outputSelect) {
     outputSelect.addEventListener('change', () => {
         updateRoutingGuide();
+        scheduleLiveApplyIfRunning();
     });
 }
 if (monitorSelect) {
@@ -628,18 +649,7 @@ if (monitorSelect) {
 }
 
 function copyDiscordMicName() {
-    let textToCopy = "SteelSeries Sonar - Microphone";
-    const selectedOutputOpt = outputSelect && outputSelect.selectedIndex >= 0 ? outputSelect.options[outputSelect.selectedIndex] : null;
-    if (selectedOutputOpt && selectedOutputOpt.textContent) {
-        const outName = selectedOutputOpt.textContent;
-        if (outName.toLowerCase().includes("sonar")) {
-            textToCopy = "SteelSeries Sonar - Microphone";
-        } else if (outName.toLowerCase().includes("cable")) {
-            textToCopy = "CABLE Output (VB-Audio Virtual Cable)";
-        } else {
-            textToCopy = outName;
-        }
-    }
+    const textToCopy = getResolvedTargetMicName();
     navigator.clipboard.writeText(textToCopy).then(() => {
         showToast(t('toast.copied_mic', { device: textToCopy }), "success");
     }).catch(() => {
@@ -862,10 +872,10 @@ function updateModalFilterBadges() {
     const playingCountBadge = document.getElementById('playing-count-badge');
     const allCountBadge = document.getElementById('all-count-badge');
     if (!availableAppsList) return;
-    
+
     const playingCount = availableAppsList.filter(a => a.has_audio).length;
     const allCount = availableAppsList.length;
-    
+
     if (playingCountBadge) playingCountBadge.textContent = playingCount;
     if (allCountBadge) allCountBadge.textContent = allCount;
 }
@@ -902,16 +912,16 @@ function closeAppModal() {
 function filterAppList() {
     updateModalFilterBadges();
     const q = appSearchInput.value.toLowerCase().trim();
-    
+
     let list = availableAppsList || [];
     if (currentAppFilter === 'playing') {
         list = list.filter(a => a.has_audio);
     }
-    
+
     if (q) {
-        list = list.filter(a => 
-            a.name.toLowerCase().includes(q) || 
-            (a.raw_name && a.raw_name.toLowerCase().includes(q)) || 
+        list = list.filter(a =>
+            a.name.toLowerCase().includes(q) ||
+            (a.raw_name && a.raw_name.toLowerCase().includes(q)) ||
             String(a.pid).includes(q)
         );
     }
@@ -1087,6 +1097,77 @@ function setRunningState(running) {
     } else {
         resetMeters();
     }
+    if (typeof syncTutorialLiveControls === 'function') {
+        syncTutorialLiveControls();
+    }
+}
+
+let liveApplyTimer = null;
+let liveApplyInFlight = false;
+let liveApplyQueued = false;
+
+function scheduleLiveApplyIfRunning() {
+    if (!isRunning) return;
+    clearTimeout(liveApplyTimer);
+    liveApplyTimer = setTimeout(() => {
+        flushLiveApplyIfRunning();
+    }, 180);
+}
+
+async function flushLiveApplyIfRunning() {
+    if (!isRunning) return;
+    if (liveApplyInFlight) {
+        liveApplyQueued = true;
+        return;
+    }
+
+    const inputId = inputSelect ? inputSelect.value : null;
+    const outputId = outputSelect ? outputSelect.value : null;
+    if (!outputId || outputId === "Select Driver First" || outputId === "") {
+        return;
+    }
+
+    const payload = {
+        input_id: inputId,
+        output_id: outputId,
+        sound: selectedSound,
+        volume: volumeSlider ? volumeSlider.value : 20,
+        mic_volume: micSlider ? micSlider.value : 100,
+        mic_muted: isMicMuted,
+        monitor_id: monitorSelect ? monitorSelect.value : null,
+        monitor_enabled: monitorCheckbox ? monitorCheckbox.checked : false,
+        monitor_volume: monitorSlider ? monitorSlider.value : 80
+    };
+
+    liveApplyInFlight = true;
+    try {
+        const res = await fetch('/api/routing/apply', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.status === 'applied') {
+            if (data.restarted) {
+                showToast(t('toast.live_applied'), 'success');
+            }
+        } else if (data.status === 'error') {
+            if (data.running === false) {
+                setRunningState(false);
+            }
+            showToast(t('toast.start_failed', { msg: data.message || "Unknown error" }), "error");
+        }
+    } catch (err) {
+        showToast(t('toast.conn_err', { msg: err.message || err }), "error");
+    } finally {
+        liveApplyInFlight = false;
+        if (liveApplyQueued && isRunning) {
+            liveApplyQueued = false;
+            flushLiveApplyIfRunning();
+        } else {
+            liveApplyQueued = false;
+        }
+    }
 }
 
 if (toggleBtn) {
@@ -1254,6 +1335,14 @@ function drawWave() {
     const width = waveCanvas.clientWidth;
     const height = waveCanvas.clientHeight;
     if (!width || !height) return;
+    const ratio = window.devicePixelRatio || 1;
+    const targetW = Math.round(width * ratio);
+    const targetH = Math.round(height * ratio);
+    if (waveCanvas.width !== targetW || waveCanvas.height !== targetH) {
+        waveCanvas.width = targetW;
+        waveCanvas.height = targetH;
+    }
+    waveCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
     waveCtx.clearRect(0, 0, width, height);
 
     currentAmplitude += (targetAmplitude - currentAmplitude) * 0.14;
@@ -1279,6 +1368,7 @@ function drawSineWave(width, height, time, amplitude, phaseOffset, fillColor, st
         const y = height / 2 + Math.sin(x * frequency + time + phaseOffset) * (height * 0.42 * amplitude);
         waveCtx.lineTo(x, y);
     }
+    waveCtx.lineTo(width, height / 2 + Math.sin(width * frequency + time + phaseOffset) * (height * 0.42 * amplitude));
 
     // Soft gradient fill to bottom
     waveCtx.lineTo(width, height);
@@ -1298,6 +1388,7 @@ function drawSineWave(width, height, time, amplitude, phaseOffset, fillColor, st
         const y = height / 2 + Math.sin(x * frequency + time + phaseOffset) * (height * 0.42 * amplitude);
         waveCtx.lineTo(x, y);
     }
+    waveCtx.lineTo(width, height / 2 + Math.sin(width * frequency + time + phaseOffset) * (height * 0.42 * amplitude));
     waveCtx.strokeStyle = strokeColor;
     waveCtx.lineWidth = amplitude > 0.15 ? 1.5 : 1.0;
     waveCtx.stroke();
@@ -1315,6 +1406,7 @@ async function refreshPresets() {
         opt.textContent = p.name;
         presetSelect.appendChild(opt);
     });
+    if (typeof refreshAllCustomSelects === 'function') refreshAllCustomSelects();
 }
 
 if (loadPresetBtn) {
@@ -1397,6 +1489,12 @@ function applyPreset(preset) {
         activeApps = preset.apps;
         renderAppRack();
     }
+    if (typeof preset.monitor_enabled === 'boolean') {
+        isMonitoring = preset.monitor_enabled;
+    }
+    updateRoutingGuide(true);
+    if (typeof refreshAllCustomSelects === 'function') refreshAllCustomSelects();
+    scheduleLiveApplyIfRunning();
 }
 
 // --- Soundboard Logic ---
@@ -1459,6 +1557,7 @@ function selectSound(el, filename) {
     document.querySelectorAll('.sound-item').forEach(d => d.classList.remove('active'));
     el.classList.add('active');
     selectedSound = filename;
+    scheduleLiveApplyIfRunning();
 }
 
 async function refreshSounds() {

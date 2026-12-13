@@ -4,7 +4,7 @@
 
 **Yayıncılar, Oyuncular ve İçerik Üreticileri için Stüdyo Düzeyinde Ses Yönlendirme ve Miksleme Aracı.**
 
-[![Version](https://img.shields.io/badge/Version-V1.0.3-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
+[![Version](https://img.shields.io/badge/Version-V1.0.4-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](https://www.microsoft.com/windows)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/eYushaa/SoundXRouter)
@@ -22,6 +22,16 @@
 [Español](README.es.md)
 
 </div>
+
+---
+
+## V1.0.4 Sürüm Notları (Yenilikler)
+
+- **Animasyonlu İlk Açılış Rehberi:** İlk açılışta bilgisayarınızın Windows diline göre otomatik olarak açılan (tüm 10 dilde tam çevirili) 6 adımlı etkileşimli rehber eklendi; üst çubuktaki **`?`** butonuyla her zaman yeniden açılabilir. Mikrofon girişi ve sanal çıkış mantığını, sıfır yankılı Kulaklık Monitör özelliğini, Uygulama Mikseri'ni ve Soundboard/kısayol kullanımını adım adım gösterir.
+- **Rehber İçinden Canlı Kurulum ve Anında Deneme:** Ses Sürücüsü, Birincil Mikrofon Girişi, Master Sanal Çıkış ile Kulaklık İzleme anahtarı, aygıtı ve ses seviyesi doğrudan rehber pencereleri üzerinden seçilebilir; canlı yankı döngüsü uyarısı, **Test Sesi Gönder** ve **Şimdi Deneme Başlat** kontrolleriyle anında test imkânı sunar.
+- **Son Adımda Dinamik Çıkış Mikrofonu Yönergesi:** Seçtiğiniz çıkışa göre Ses Kaydedici, Discord, OBS veya diğer uygulamaların ses girdisi ayarında tam olarak hangi çıkış mikrofonunu seçmeniz gerektiğini dinamik olarak gösterir ve tek tıkla kopyalama butonu sunar.
+- **Tek Tıkla VB-Cable İndirme, Kurulum ve Canlı Algılama:** VB-Audio Virtual Cable kurulu değilse resmi sürücüyü arka planda indirip yönetici kurulumunu başlatır, kurulumun tamamlanmasını canlı olarak takip edip uygulamayı kapatmadan sanal kabloyu otomatik devreye alır.
+- **Çalışırken Anlık Ayar Uygulama ve Arayüz Düzeltmeleri:** Yönlendirme aktifken Ses Sürücüsü, giriş/çıkış aygıtları, kulaklık monitör aygıtı, ambiyans sesi veya ön ayar (preset) değiştirildiğinde durdurup yeniden başlatmaya gerek kalmadan ayarlar anında canlı uygulanır; ayrıca QtWebEngine Chromium 83 modal hizalama, tam genişlik osiloskop çizimi ve bileşen boşlukları iyileştirildi.
 
 ---
 

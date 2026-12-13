@@ -20,11 +20,13 @@
             if (!ok || location.search.indexOf('nogap') > -1) document.documentElement.classList.add('no-flex-gap');
         })();
     </script>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=1.0.3">
-    <link rel="stylesheet" href="{{ url_for('static', filename='mixer.css') }}?v=1.0.3">
-    <link rel="stylesheet" href="{{ url_for('static', filename='themes.css') }}?v=1.0.3">
-    <link rel="stylesheet" href="{{ url_for('static', filename='layout.css') }}?v=1.0.3">
-    <link rel="stylesheet" href="{{ url_for('static', filename='flexgap.css') }}?v=1.0.3">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=1.0.4">
+    <link rel="stylesheet" href="{{ url_for('static', filename='mixer.css') }}?v=1.0.4">
+    <link rel="stylesheet" href="{{ url_for('static', filename='themes.css') }}?v=1.0.4">
+    <link rel="stylesheet" href="{{ url_for('static', filename='layout.css') }}?v=1.0.4">
+    <link rel="stylesheet" href="{{ url_for('static', filename='flexgap.css') }}?v=1.0.4">
+    <link rel="stylesheet" href="{{ url_for('static', filename='tutorial.css') }}?v=1.0.4">
+    <link rel="stylesheet" href="{{ url_for('static', filename='custom-select.css') }}?v=1.0.4">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Heebo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -76,7 +78,10 @@
             <div class="logo-area">
                 <div class="logo-badge"><img src="{{ url_for('static', filename='logo.ico') }}" alt="SoundX Router" draggable="false"></div>
                 <div class="logo-title">SoundX <span>Router</span></div>
-                <span class="version-badge">V1.0.3</span>
+                <span class="version-badge">V1.0.4</span>
+                <button type="button" class="help-btn" id="open-tutorial-btn" title="Interactive Guide" aria-label="Interactive Guide">
+                    <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </button>
             </div>
 
             <!-- Workspace Navigation Tabs -->
@@ -306,9 +311,11 @@
                                 <h2 style="margin-bottom: 16px;" data-i18n="presets.title">Configuration Presets</h2>
                                 <div class="preset-controls" style="display: flex; flex-direction: column; gap: 16px; margin-top: 6px;">
                                     <div class="preset-row" style="display: flex; gap: 16px; align-items: center;">
-                                        <select id="preset-select" style="min-height: 44px; padding: 12px 18px;">
-                                            <option value="" data-i18n="presets.select_placeholder">Select Preset</option>
-                                        </select>
+                                        <div class="select-wrapper" style="flex: 1; margin-top: 0;">
+                                            <select id="preset-select">
+                                                <option value="" data-i18n="presets.select_placeholder">Select Preset</option>
+                                            </select>
+                                        </div>
                                         <button class="icon-btn" id="load-preset" style="min-height: 44px; padding: 12px 24px; min-width: 84px;" data-i18n="presets.load_btn">Load</button>
                                     </div>
                                     <div class="preset-row" style="display: flex; gap: 16px; align-items: center;">
@@ -442,12 +449,18 @@
             </div>
         </div>
 
+        <!-- Onboarding Tutorial Overlay -->
+        <div class="tutorial-overlay" id="tutorial-overlay" aria-hidden="true"></div>
+
         <!-- Toast container -->
         <div id="toast-container" class="toast-container"></div>
     </div>
 
-    <script src="{{ url_for('static', filename='i18n.js') }}?v=1.0.3"></script>
-    <script src="{{ url_for('static', filename='script.js') }}?v=1.0.3"></script>
+    <script src="{{ url_for('static', filename='i18n.js') }}?v=1.0.4"></script>
+    <script src="{{ url_for('static', filename='tutorial-i18n.js') }}?v=1.0.4"></script>
+    <script src="{{ url_for('static', filename='custom-select.js') }}?v=1.0.4"></script>
+    <script src="{{ url_for('static', filename='tutorial.js') }}?v=1.0.4"></script>
+    <script src="{{ url_for('static', filename='script.js') }}?v=1.0.4"></script>
 </body>
 
 </html>

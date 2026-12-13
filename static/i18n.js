@@ -128,6 +128,7 @@ const TRANSLATIONS = {
         'toast.stop_err': 'Stop error: {msg}',
         'toast.select_output_first': 'Please select an Output Device first.',
         'toast.routing_started': 'SoundX Router is actively mixing and routing!',
+        'toast.live_applied': 'Settings applied live!',
         'toast.start_failed': 'Start failed: {msg}',
         'toast.conn_err': 'Connection error: {msg}',
         'toast.preset_loaded': 'Preset \'{name}\' loaded',
@@ -244,6 +245,7 @@ const TRANSLATIONS = {
         'toast.stop_err': 'Durdurma hatası: {msg}',
         'toast.select_output_first': 'Lütfen önce bir Çıkış Aygıtı seçin.',
         'toast.routing_started': 'SoundX Router aktif olarak miksliyor ve yönlendiriyor!',
+        'toast.live_applied': 'Ayarlar canlı olarak uygulandı!',
         'toast.start_failed': 'Başlatılamadı: {msg}',
         'toast.conn_err': 'Bağlantı hatası: {msg}',
         'toast.preset_loaded': '\'{name}\' preseti yüklendi',
@@ -360,6 +362,7 @@ const TRANSLATIONS = {
         'toast.stop_err': 'Stoppfehler: {msg}',
         'toast.select_output_first': 'Bitte wählen Sie zuerst ein Ausgabegerät.',
         'toast.routing_started': 'SoundX Router mischt und leitet aktiv weiter!',
+        'toast.live_applied': 'Einstellungen live übernommen!',
         'toast.start_failed': 'Start fehlgeschlagen: {msg}',
         'toast.conn_err': 'Verbindungsfehler: {msg}',
         'toast.preset_loaded': 'Preset \'{name}\' geladen',
@@ -476,6 +479,7 @@ const TRANSLATIONS = {
         'toast.stop_err': 'Erreur d\'arrêt : {msg}',
         'toast.select_output_first': 'Veuillez d\'abord choisir une sortie.',
         'toast.routing_started': 'SoundX Router mixe et route activement !',
+        'toast.live_applied': 'Paramètres appliqués en direct !',
         'toast.start_failed': 'Échec du démarrage : {msg}',
         'toast.conn_err': 'Erreur de connexion : {msg}',
         'toast.preset_loaded': 'Préréglage \'{name}\' chargé',
@@ -592,6 +596,7 @@ const TRANSLATIONS = {
         'toast.stop_err': 'Error al detener: {msg}',
         'toast.select_output_first': 'Selecciona primero un dispositivo de salida.',
         'toast.routing_started': '¡SoundX Router está mezclando y enrutando!',
+        'toast.live_applied': '¡Ajustes aplicados en vivo!',
         'toast.start_failed': 'Error al iniciar: {msg}',
         'toast.conn_err': 'Error de conexión: {msg}',
         'toast.preset_loaded': 'Preajuste \'{name}\' cargado',
@@ -708,6 +713,7 @@ const TRANSLATIONS = {
         'toast.stop_err': 'Ошибка остановки: {msg}',
         'toast.select_output_first': 'Сначала выберите устройство вывода.',
         'toast.routing_started': 'SoundX Router активно микширует и передает звук!',
+        'toast.live_applied': 'Настройки применены в реальном времени!',
         'toast.start_failed': 'Ошибка запуска: {msg}',
         'toast.conn_err': 'Ошибка соединения: {msg}',
         'toast.preset_loaded': 'Пресет \'{name}\' загружен',
@@ -824,6 +830,7 @@ const TRANSLATIONS = {
         'toast.stop_err': '停止错误：{msg}',
         'toast.select_output_first': '请先选择输出设备。',
         'toast.routing_started': 'SoundX Router 正在混音并路由音频！',
+        'toast.live_applied': '设置已实时生效！',
         'toast.start_failed': '启动失败：{msg}',
         'toast.conn_err': '连接错误：{msg}',
         'toast.preset_loaded': '已加载预设 \'{name}\'',
@@ -940,6 +947,7 @@ const TRANSLATIONS = {
         'toast.stop_err': '停止エラー: {msg}',
         'toast.select_output_first': '先に出力デバイスを選択してください。',
         'toast.routing_started': 'SoundX Router がミックスとルーティングを開始しました！',
+        'toast.live_applied': '設定をリアルタイムで適用しました！',
         'toast.start_failed': '開始失敗: {msg}',
         'toast.conn_err': '接続エラー: {msg}',
         'toast.preset_loaded': 'プリセット \'{name}\' を読み込みました',
@@ -1056,6 +1064,7 @@ const TRANSLATIONS = {
         'toast.stop_err': 'خطأ الإيقاف: {msg}',
         'toast.select_output_first': 'يرجى اختيار جهاز إخراج أولاً.',
         'toast.routing_started': 'يقوم SoundX Router بالمزج والتوجيه الآن!',
+        'toast.live_applied': 'تم تطبيق الإعدادات مباشرة!',
         'toast.start_failed': 'فشل التشغيل: {msg}',
         'toast.conn_err': 'خطأ اتصال: {msg}',
         'toast.preset_loaded': 'تم تحميل الإعداد \'{name}\'',
@@ -1172,6 +1181,7 @@ const TRANSLATIONS = {
         'toast.stop_err': 'שגיאת עצירה: {msg}',
         'toast.select_output_first': 'אנא בחר התקן פלט תחילה.',
         'toast.routing_started': 'SoundX Router ממקסס ומנתב כעת!',
+        'toast.live_applied': 'ההגדרות הוחלו בזמן אמת!',
         'toast.start_failed': 'ההפעלה נכשלה: {msg}',
         'toast.conn_err': 'שגיאת חיבור: {msg}',
         'toast.preset_loaded': 'פרופיל \'{name}\' נטען',
@@ -1215,7 +1225,8 @@ function t(key, vars) {
 function renderLangMenu() {
     const menu = document.getElementById('lang-menu');
     if (!menu) return;
-    menu.innerHTML = `<div class="theme-menu-title">${t('header.lang_menu')}</div>`;
+    menu.innerHTML = `<div class="theme-menu-title">${t('header.lang_menu')}</div><div class="lang-menu-list"></div>`;
+    const list = menu.querySelector('.lang-menu-list');
     LANGUAGES.forEach((l) => {
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -1229,7 +1240,7 @@ function renderLangMenu() {
             const picker = document.getElementById('lang-picker');
             if (picker) picker.classList.remove('open');
         });
-        menu.appendChild(btn);
+        list.appendChild(btn);
     });
 }
 
@@ -1256,6 +1267,8 @@ function applyLanguage(langCode, persist = true) {
     renderLangMenu();
     if (typeof renderThemeMenu === 'function') renderThemeMenu();
     if (typeof updateDynamicTranslations === 'function') updateDynamicTranslations();
+    if (typeof updateTutorialTranslations === 'function') updateTutorialTranslations();
+    if (typeof refreshAllCustomSelects === 'function') refreshAllCustomSelects();
 
     if (persist) {
         try { localStorage.setItem('soundx_lang', next); } catch (e) { }

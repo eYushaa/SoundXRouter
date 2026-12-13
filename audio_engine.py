@@ -386,16 +386,25 @@ class AudioEngine:
             self.monitor_stream = None
 
     def set_monitor(self, enabled: bool, device_id: int = None, volume: float = 1.0):
+        prev_device_id = self.monitor_device_id
         self.monitor_enabled = bool(enabled)
         self.monitor_volume = float(volume)
         if device_id is not None:
             self.monitor_device_id = int(device_id)
 
         if self.running:
-            if self.monitor_enabled and not self.monitor_stream and self.monitor_device_id is not None:
-                self._start_monitor_stream()
-            elif not self.monitor_enabled and self.monitor_stream:
-                self._stop_monitor_stream()
+            if not self.monitor_enabled:
+                if self.monitor_stream:
+                    self._stop_monitor_stream()
+            else:
+                if self.monitor_stream and self.monitor_device_id != prev_device_id:
+                    self._stop_monitor_stream()
+                    with self.monitor_lock:
+                        self.monitor_buffer.clear()
+                    if self.monitor_device_id is not None:
+                        self._start_monitor_stream()
+                elif not self.monitor_stream and self.monitor_device_id is not None:
+                    self._start_monitor_stream()
 
     def stop(self):
         if not self.running:

@@ -4,7 +4,7 @@
 
 **Das moderne Studio-Tool für Audio-Routing & Multi-App-Mixing unter Windows.**
 
-[![Version](https://img.shields.io/badge/Version-V1.0.3-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
+[![Version](https://img.shields.io/badge/Version-V1.0.4-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](https://www.microsoft.com/windows)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/eYushaa/SoundXRouter)
@@ -22,6 +22,16 @@
 [Español](README.es.md)
 
 </div>
+
+---
+
+## Neuheiten in V1.0.4 (Changelog)
+
+- **Animierte Ersteinrichtungs-Anleitung:** Ein interaktives 6-Schritte-Tutorial startet beim ersten Öffnen automatisch in Ihrer Windows-Sprache (alle 10 Sprachen unterstützt) und lässt sich jederzeit über das **`?`**-Symbol im Header erneut öffnen. Erklärt Mikrofon-Eingang vs. virtuellen Master-Ausgang, Smart-Preview-Kopfhörer-Monitoring, App-Mixer und Soundboard/Hotkeys.
+- **Interaktive Einrichtung & Soforttest im Guide:** Wählen Sie Audiotreiber, Primäreingang, virtuellen Master-Ausgang sowie Kopfhörer-Monitoring (Schalter, Gerät und Lautstärke) direkt im Tutorial — inklusive Live-Rückkopplungswarnung, **Testton senden** und **Routing jetzt testen**.
+- **Dynamischer Hinweis zum Ausgangsmikrofon im letzten Schritt:** Zeigt exakt den konfigurierten Namen des Ausgangsmikrofons samt 1-Klick-Kopierfunktion an und erklärt, dieses Mikrofon im Audiorecorder, Discord, OBS oder anderen Apps als Audioeingabe zu wählen.
+- **1-Klick-VB-Cable-Installation & Live-Erkennung:** Erkennt fehlendes VB-Audio Virtual Cable, lädt und startet den offiziellen Installer automatisch und überwacht den Status live bis zum Abschluss ohne Neustart.
+- **Live-Übernahme laufender Änderungen & UI-Korrekturen:** Änderungen an Audiotreiber, Ein-/Ausgabegeräten, Monitoring-Gerät, Ambience-Soundboard oder Presets während aktivem Routing werden sofort live übernommen; behebt zudem Modal-Zentrierung, Oszilloskop-Breite und Abstände in QtWebEngine Chromium 83.
 
 ---
 

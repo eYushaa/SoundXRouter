@@ -4,7 +4,7 @@
 
 **The Ultimate Studio Audio Routing & Mixing Tool for Streamers, Gamers, and Creators.**
 
-[![Version](https://img.shields.io/badge/Version-V1.0.3-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
+[![Version](https://img.shields.io/badge/Version-V1.0.4-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](https://www.microsoft.com/windows)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/eYushaa/SoundXRouter)
@@ -22,6 +22,16 @@
 [Español](docs/readme/README.es.md)
 
 </div>
+
+---
+
+## What's New in V1.0.4
+
+- **Animated First-Launch Onboarding Guide:** Interactive 6-step animated tutorial that opens automatically on first launch in your Windows display language (all 10 languages supported) and can be reopened anytime via the **`?`** button in the header. Covers Microphone Input vs. Master Virtual Output routing, Smart Headphone Monitoring, Multi-App Mixing, and Soundboard loops & global hotkeys.
+- **Interactive Setup & Instant Trial Inside the Guide:** Configure your Audio Driver, Primary Input Microphone, Master Virtual Output, and Headphone Monitor toggle, device, and volume directly inside the tutorial — complete with live feedback-loop hazard alerts, a one-click **Send Test Tone** button, and an inline **Try Routing Now** control.
+- **Dynamic Output Microphone Instructions on the Final Step:** Automatically displays the exact target output microphone name (with one-click copy) and guides you to select that SoundX Router output microphone as your audio input in Voice Recorder, Discord, OBS, or other apps.
+- **One-Click VB-Cable Auto-Installer & Live Detection:** Automatically checks whether VB-Audio Virtual Cable is installed; if missing, downloads and launches the official driver installer, polls Windows audio devices live until installation completes, and activates routing without restarting SoundX Router.
+- **Real-Time Live Settings Apply & Rendering Fixes:** Changing Audio Driver, Input/Output devices, Headphone Monitoring device, ambience Soundboard loop, or presets while routing is active now hot-applies immediately without manually stopping and restarting; also fixes QtWebEngine Chromium 83 modal centering, responsive full-width oscilloscope redraw, and form spacing.
 
 ---
 

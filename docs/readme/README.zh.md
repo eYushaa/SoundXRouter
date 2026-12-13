@@ -4,7 +4,7 @@
 
 **面向主播、玩家与创作者的专业级 Windows 音频路由与多应用混音工具。**
 
-[![Version](https://img.shields.io/badge/Version-V1.0.3-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
+[![Version](https://img.shields.io/badge/Version-V1.0.4-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](https://www.microsoft.com/windows)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/eYushaa/SoundXRouter)
@@ -22,6 +22,16 @@
 [Español](README.es.md)
 
 </div>
+
+---
+
+## V1.0.4 更新日志 (Changelog)
+
+- **首次启动动画新手引导：** 首次运行将自动根据你的 Windows 系统语言打开 6 步交互式动画向导（完整支持 10 种语言），也可随时点击顶部 **`?`** 按钮重新开启。直观演示麦克风输入、虚拟输出、零回声耳机监听、应用混音器与音效板热键。
+- **向导内交互式配置与即时试听：** 可直接在教程中实时选择音频驱动、主输入麦克风、主虚拟输出以及耳机监听开关、设备与音量，并提供回声环路实时警示、**发送测试音**及**立即试听路由**按钮。
+- **最终步骤动态输出麦克风指引：** 根据你的选择在最后一步高亮显示对应的输出麦克风名称（支持一键复制），并说明如何在录音机、Discord、OBS 等软件的音频输入设置中选择该输出麦克风。
+- **一键自动安装 VB-Cable 与实时检测：** 若未安装 VB-Audio Virtual Cable，软件可自动下载并启动官方安装程序，实时轮询直到驱动生效而无需重启应用。
+- **运行中设置实时生效与界面修复：** 在路由激活期间更改音频驱动、输入/输出设备、耳机监听设备、背景环境音或预设时，现会立即热更新生效而无需手动停止重启；同时修复了 QtWebEngine Chromium 83 下弹窗居中、示波器全宽重绘及表单间距问题。
 
 ---
 

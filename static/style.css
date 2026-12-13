@@ -1,4 +1,4 @@
-﻿:root {
+:root {
     --glass-surface: rgba(20, 20, 20, 0.6);
     --glass-border: rgba(255, 255, 255, 0.1);
     --glass-highlight: rgba(255, 255, 255, 0.05);
@@ -104,7 +104,10 @@ body {
 .background-blobs::after {
     content: '';
     position: absolute;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     background: var(--glass-surface);
     pointer-events: none;
 }

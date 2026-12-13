@@ -4,7 +4,7 @@
 
 **La herramienta de estudio para enrutamiento y mezcla de audio multi-aplicación en Windows.**
 
-[![Version](https://img.shields.io/badge/Version-V1.0.3-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
+[![Version](https://img.shields.io/badge/Version-V1.0.4-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](https://www.microsoft.com/windows)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/eYushaa/SoundXRouter)
@@ -22,6 +22,16 @@
 **Español**
 
 </div>
+
+---
+
+## Novedades de la V1.0.4 (Changelog)
+
+- **Guía animada de bienvenida:** Tutorial interactivo de 6 pasos que se abre automáticamente al primer inicio en el idioma de Windows (los 10 idiomas incluidos) y puede abrirse en cualquier momento desde el botón **`?`**. Explica entrada/salida virtual, monitoreo en auriculares, mezclador de aplicaciones y Soundboard/atajos.
+- **Configuración interactiva y prueba inmediata en la guía:** Elige controlador de audio, micrófono de entrada, salida virtual Master y monitoreo en auriculares (interruptor, dispositivo y volumen) directamente dentro del tutorial, con alerta en vivo de bucle de eco, botón **Enviar tono de prueba** y prueba **Probar enrutamiento ahora**.
+- **Indicación dinámica del micrófono de salida en el paso final:** Muestra el nombre exacto del micrófono de salida configurado con copia en un clic y explica cómo seleccionarlo como entrada de audio en la Grabadora de voz, Discord, OBS u otras apps.
+- **Instalador integrado de VB-Cable y detección en vivo:** Si falta VB-Audio Virtual Cable, descarga e inicia el instalador oficial y detecta automáticamente cuando finaliza sin reiniciar la aplicación.
+- **Aplicación en caliente en tiempo real y correcciones visuales:** Cambiar el controlador, los dispositivos de entrada/salida, el dispositivo de monitoreo, el ambiente del Soundboard o un preajuste mientras el enrutamiento está activo ahora se aplica al instante sin reiniciar; también corrige el centrado modal, el osciloscopio a ancho completo y los espaciados en QtWebEngine Chromium 83.
 
 ---
 

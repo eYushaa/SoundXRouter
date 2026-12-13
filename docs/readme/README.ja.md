@@ -4,7 +4,7 @@
 
 **配信者・ゲーマー・クリエイター向けのスタジオ品質オーディオルーティング＆ミキシングツール。**
 
-[![Version](https://img.shields.io/badge/Version-V1.0.3-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
+[![Version](https://img.shields.io/badge/Version-V1.0.4-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](https://www.microsoft.com/windows)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/eYushaa/SoundXRouter)
@@ -22,6 +22,16 @@
 [Español](README.es.md)
 
 </div>
+
+---
+
+## V1.0.4 更新内容 (Changelog)
+
+- **初回起動アニメーションガイド：** 初回起動時に Windows の表示言語に合わせて 6 ステップのガイドが自動表示されます（10言語対応）。ヘッダーの **`?`** ボタンからいつでも再表示でき、マイク入出力・ヘッドホンモニター・アプリミキサー・サウンドボードの使い方をわかりやすく解説します。
+- **ガイド内のライブ設定＆即時テスト：** オーディオドライバー、入力マイク、マスター仮想出力、ヘッドホンモニターのオン/オフ・デバイス・音量をチュートリアル内からそのまま選択でき、フィードバックループ警告、**テスト音を送信**、**今すぐルーティングを試す**ボタンで即テストできます。
+- **最終ステップの動的出力マイク案内：** 設定された出力マイク名をワンクリックコピー付きで強調表示し、ボイスレコーダー・Discord・OBS などの音声入力設定でその出力マイクを選択するよう分かりやすく案内します。
+- **VB-Cable ワンクリック導入＆自動検出：** VB-Audio Virtual Cable が未導入の場合、公式インストーラーを自動ダウンロード＆起動し、完了をリアルタイムで検出してそのまま利用できます。
+- **稼働中の設定リアルタイム反映＆描画修正：** ルーティング稼働中にドライバー、入出力デバイス、モニター出力、環境音、プリセットを変更すると再起動なしで即座に適用されるようになり、QtWebEngine Chromium 83 でのモーダル中央配置・オシロスコープ幅描画・フォーム余白も修正しました。
 
 ---
 

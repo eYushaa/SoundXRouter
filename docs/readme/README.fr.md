@@ -4,7 +4,7 @@
 
 **L'outil studio de routage et de mixage audio multi-applications pour streamers, joueurs et créateurs.**
 
-[![Version](https://img.shields.io/badge/Version-V1.0.3-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
+[![Version](https://img.shields.io/badge/Version-V1.0.4-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](https://www.microsoft.com/windows)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/eYushaa/SoundXRouter)
@@ -22,6 +22,16 @@
 [Español](README.es.md)
 
 </div>
+
+---
+
+## Nouveautés de la V1.0.4 (Changelog)
+
+- **Guide animé au premier lancement :** Un tutoriel interactif en 6 étapes s'ouvre automatiquement dans votre langue Windows (10 langues disponibles) et peut être relancé à tout moment via le bouton **`?`** en haut à gauche. Il détaille l'entrée micro, la sortie virtuelle, l'écoute casque sans écho, le mixeur d'applications et le Soundboard.
+- **Configuration interactive et essai instantané dans le guide :** Sélectionnez votre pilote audio, votre micro principal, votre sortie virtuelle Master et le monitoring casque (interrupteur, périphérique et volume) directement depuis le guide, avec alerte anti-larsen en direct, bouton **Envoyer un son test** et essai **Tester le routage**.
+- **Rappel dynamique du micro cible à la dernière étape :** Affiche automatiquement le nom exact du microphone de sortie configuré (avec copie en un clic) et explique comment le choisir comme entrée audio dans l'Enregistreur vocal, Discord, OBS ou vos autres applications.
+- **Installateur VB-Cable intégré et détection en direct :** Télécharge et lance automatiquement l'installateur officiel VB-Audio Virtual Cable s'il est absent, puis détecte sa fin d'installation sans redémarrer SoundX Router.
+- **Application à chaud des réglages et correctifs de rendu :** Modifier le pilote, les périphériques d'entrée/sortie, le casque de monitoring, l'ambiance sonore ou un préréglage pendant que le routage est actif s'applique désormais immédiatement sans interruption manuelle ; corrige également le centrage modal, l'oscilloscope pleine largeur et les espacements sous QtWebEngine Chromium 83.
 
 ---
 

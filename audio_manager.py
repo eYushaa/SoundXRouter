@@ -1,5 +1,6 @@
 import sounddevice as sd
 import os
+import threading
 import numpy as np
 import soundfile as sf
 from audio_engine import AudioEngine
@@ -12,6 +13,7 @@ class AudioManager:
     def __new__(cls):
         if cls._instance is None:
             cls._instance = super(AudioManager, cls).__new__(cls)
+            cls._instance._pa_lock = threading.RLock()
             cls._instance.engine = None
             cls._instance.input_id = None
             cls._instance.output_id = None
@@ -106,6 +108,25 @@ class AudioManager:
     def register_soundx_device(self):
         res = device_helper.ensure_soundx_router_names()
         return res
+
+    def refresh_audio_devices(self):
+        """Reinitialize PortAudio when idle so newly installed virtual cables appear immediately."""
+        with self._pa_lock:
+            is_busy = (self.engine and self.engine.running) or (self.preview_stream is not None)
+            if not is_busy:
+                try:
+                    sd._terminate()
+                except Exception:
+                    pass
+                try:
+                    sd._initialize()
+                except Exception as e:
+                    print(f"Warning: PortAudio reinit failed: {e}")
+            try:
+                device_helper.ensure_soundx_router_names()
+            except Exception:
+                pass
+        return self.get_soundx_info()
 
     def resolve_effective_output_device_id(self, dev_id):
         if dev_id is None or str(dev_id) == "":
@@ -216,44 +237,117 @@ class AudioManager:
                 self.engine.noise_data = None
 
     def start(self):
-        if self.engine and self.engine.running:
-            return {"status": "already_running"}
+        with self._pa_lock:
+            if self.engine and self.engine.running:
+                return {"status": "already_running"}
 
-        if self.output_id is None:
-            # Try to auto-select SoundX Router output device
-            dev_ids = device_helper.find_soundx_device_ids()
-            if dev_ids["soundx_output_id"] is not None:
-                self.output_id = dev_ids["soundx_output_id"]
-            else:
-                return {"status": "error", "message": "No output device selected."}
+            if self.output_id is None:
+                # Try to auto-select SoundX Router output device
+                dev_ids = device_helper.find_soundx_device_ids()
+                if dev_ids["soundx_output_id"] is not None:
+                    self.output_id = dev_ids["soundx_output_id"]
+                else:
+                    return {"status": "error", "message": "No output device selected."}
 
-        eff_output_id = self.resolve_effective_output_device_id(self.output_id)
-        if eff_output_id is None:
-            return {"status": "error", "message": "No valid output device available."}
-            
-        try:
-            self.engine = AudioEngine(
-                input_device_id=self.input_id, 
-                output_device_id=eff_output_id, 
-                noise_file_path=self.noise_path, 
-                noise_volume=self.noise_volume,
-                sample_rate=48000,
-                app_mixer=self.app_mixer,
-                monitor_device_id=self.monitor_id,
-                monitor_enabled=self.monitor_enabled,
-                monitor_volume=self.monitor_volume,
-                mic_volume=self.mic_volume
-            )
-            self.engine.start()
-            return {"status": "started"}
-        except Exception as e:
-            return {"status": "error", "message": str(e)}
+            eff_output_id = self.resolve_effective_output_device_id(self.output_id)
+            if eff_output_id is None:
+                return {"status": "error", "message": "No valid output device available."}
+
+            try:
+                self.engine = AudioEngine(
+                    input_device_id=self.input_id, 
+                    output_device_id=eff_output_id, 
+                    noise_file_path=self.noise_path, 
+                    noise_volume=self.noise_volume,
+                    sample_rate=48000,
+                    app_mixer=self.app_mixer,
+                    monitor_device_id=self.monitor_id,
+                    monitor_enabled=self.monitor_enabled,
+                    monitor_volume=self.monitor_volume,
+                    mic_volume=self.mic_volume
+                )
+                self.engine.mic_muted = self.mic_muted
+                self.engine.start()
+                return {"status": "started"}
+            except Exception as e:
+                self.engine = None
+                return {"status": "error", "message": str(e)}
 
     def stop(self):
-        if self.engine:
-            self.engine.stop()
-            self.engine = None
-        return {"status": "stopped"}
+        with self._pa_lock:
+            if self.engine:
+                self.engine.stop()
+                self.engine = None
+            return {"status": "stopped"}
+
+    def apply_live_config(self, input_id, output_id, noise_path, volume, mic_volume=100, mic_muted=None, monitor_id=None, monitor_enabled=False, monitor_volume=100):
+        with self._pa_lock:
+            prev_noise_path = self.noise_path
+            self.input_id = int(input_id) if input_id is not None and str(input_id).strip() != "" and int(input_id) >= 0 else None
+            self.output_id = int(output_id) if output_id is not None and str(output_id).strip() != "" else None
+            self.monitor_id = int(monitor_id) if monitor_id is not None and str(monitor_id).strip() != "" and int(monitor_id) >= 0 else None
+            self.monitor_enabled = bool(monitor_enabled)
+            self.monitor_volume = float(monitor_volume) / 100.0
+            self.noise_path = noise_path
+            self.noise_volume = float(volume) / 100.0
+            self.mic_volume = float(mic_volume) / 100.0
+            if mic_muted is not None:
+                self.mic_muted = bool(mic_muted)
+
+            if not (self.engine and self.engine.running):
+                return {"status": "saved", "running": False, "restarted": False}
+
+            if self.output_id is None:
+                dev_ids = device_helper.find_soundx_device_ids()
+                if dev_ids["soundx_output_id"] is not None:
+                    self.output_id = dev_ids["soundx_output_id"]
+                else:
+                    return {"status": "error", "message": "No output device selected.", "running": True, "restarted": False}
+
+            eff_output_id = self.resolve_effective_output_device_id(self.output_id)
+            if eff_output_id is None:
+                return {"status": "error", "message": "No valid output device available.", "running": True, "restarted": False}
+
+            device_changed = (self.input_id != self.engine.input_device_id) or (eff_output_id != self.engine.output_device_id)
+
+            if not device_changed:
+                self.engine.noise_volume = self.noise_volume
+                self.engine.mic_volume = self.mic_volume
+                self.engine.mic_muted = self.mic_muted
+                self.engine.set_monitor(self.monitor_enabled, self.monitor_id, self.monitor_volume)
+                if self.noise_path != prev_noise_path:
+                    if self.noise_path:
+                        self.engine.load_noise(self.noise_path)
+                    else:
+                        self.engine.noise_data = None
+                        self.engine.noise_index = 0
+                return {"status": "applied", "running": True, "restarted": False}
+
+            # Input or Output device changed while running: hot-swap the active stream
+            try:
+                self.stop_preview()
+                self.engine.stop()
+                self.engine = None
+
+                new_engine = AudioEngine(
+                    input_device_id=self.input_id,
+                    output_device_id=eff_output_id,
+                    noise_file_path=self.noise_path,
+                    noise_volume=self.noise_volume,
+                    sample_rate=48000,
+                    app_mixer=self.app_mixer,
+                    monitor_device_id=self.monitor_id,
+                    monitor_enabled=self.monitor_enabled,
+                    monitor_volume=self.monitor_volume,
+                    mic_volume=self.mic_volume
+                )
+                new_engine.mic_muted = self.mic_muted
+                new_engine.start()
+                self.engine = new_engine
+                return {"status": "applied", "running": True, "restarted": True}
+            except Exception as e:
+                self.engine = None
+                return {"status": "error", "message": str(e), "running": False, "restarted": False}
 
     def get_status(self):
         if self.engine and self.engine.running:
@@ -322,7 +416,11 @@ class AudioManager:
         self.monitor_enabled = bool(enabled)
         self.monitor_volume = float(volume) / 100.0
         if device_id is not None:
-            self.monitor_id = int(device_id) if int(device_id) >= 0 else None
+            if str(device_id).strip() != "":
+                parsed = int(device_id)
+                self.monitor_id = parsed if parsed >= 0 else None
+            else:
+                self.monitor_id = None
         if self.engine:
             self.engine.set_monitor(self.monitor_enabled, self.monitor_id, self.monitor_volume)
         return {"status": "ok"}

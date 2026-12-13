@@ -48,7 +48,7 @@ SOUNDS_DIR = os.path.join(EXE_DIR, "sounds")
 PRESETS_FILE = os.path.join(EXE_DIR, "presets.json")
 CONFIG_FILE = os.path.join(EXE_DIR, "config.json")
 APP_ICON_PATH = os.path.join(BASE_DIR, "static", "logo.ico")
-CURRENT_VERSION = "V1.0.3"
+CURRENT_VERSION = "V1.0.4"
 UPDATE_URL = "https://api.github.com/repos/eYushaa/SoundXRouter/releases/latest"
 SUPPORTED_LANGUAGES = {"tr", "en", "ar", "ru", "zh", "ja", "he", "fr", "de", "es"}
 
@@ -88,7 +88,8 @@ def load_config():
         "mic_volume": 100,
         "mic_muted": False,
         "volume": 20,
-        "active_apps": []
+        "active_apps": [],
+        "tutorial_completed": False
     }
     if not os.path.exists(CONFIG_FILE):
         return defaults
@@ -262,6 +263,54 @@ def start_engine():
 def stop_engine():
     return jsonify(manager.stop())
 
+@app.route('/api/routing/apply', methods=['POST'])
+def apply_live_routing():
+    try:
+        data = request.json or {}
+        input_id = data.get('input_id')
+        output_id = data.get('output_id')
+        monitor_id = data.get('monitor_id')
+        vol = data.get('volume', 20)
+        mic_vol = data.get('mic_volume', 100)
+        mic_muted = data.get('mic_muted', None)
+        mon_enabled = data.get('monitor_enabled', False)
+        mon_vol = data.get('monitor_volume', 100)
+        sound_name = data.get('sound')
+        noise_path = os.path.join(SOUNDS_DIR, sound_name) if sound_name else None
+
+        result = manager.apply_live_config(
+            input_id=input_id,
+            output_id=output_id,
+            noise_path=noise_path,
+            volume=vol,
+            mic_volume=mic_vol,
+            mic_muted=mic_muted,
+            monitor_id=monitor_id,
+            monitor_enabled=mon_enabled,
+            monitor_volume=mon_vol
+        )
+
+        cfg_update = {
+            "input_id": input_id,
+            "input_name": manager.get_device_name(input_id),
+            "output_id": output_id,
+            "output_name": manager.get_device_name(output_id),
+            "monitor_id": monitor_id,
+            "monitor_name": manager.get_device_name(monitor_id),
+            "monitor_enabled": mon_enabled,
+            "monitor_volume": mon_vol,
+            "volume": vol,
+            "mic_volume": mic_vol
+        }
+        if mic_muted is not None:
+            cfg_update["mic_muted"] = bool(mic_muted)
+        save_config(cfg_update)
+        return jsonify(result)
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        return jsonify({"status": "error", "message": str(e)}), 500
+
 @app.route('/api/update_volume', methods=['POST'])
 def update_volume():
     data = request.json
@@ -341,6 +390,177 @@ def test_routing_tone():
 def get_routing_info():
     info = manager.get_soundx_info()
     return jsonify(info)
+
+
+# --- Guided VB-Cable Downloader & Installer ---
+_vbcable_lock = threading.Lock()
+_vbcable_state = {
+    "stage": "idle",   # idle | downloading | extracting | waiting | uac_cancelled | fallback_browser | installed | error
+    "progress": 0,
+    "error": None
+}
+
+
+def _set_vbcable_state(stage, progress=None, error=None):
+    with _vbcable_lock:
+        _vbcable_state["stage"] = stage
+        if progress is not None:
+            _vbcable_state["progress"] = int(progress)
+        _vbcable_state["error"] = error
+
+
+def _resolve_vbcable_urls():
+    import urllib.request
+    import re
+    urls = []
+    try:
+        req = urllib.request.Request(
+            "https://vb-audio.com/Cable/",
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) SoundXRouter/1.0.4"}
+        )
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            html = resp.read().decode("utf-8", errors="ignore")
+        for m in re.findall(r'https?://[^\s"\'<>]*VBCABLE_Driver_Pack\d*\.zip', html, flags=re.IGNORECASE):
+            if m not in urls:
+                urls.append(m)
+    except Exception:
+        pass
+    for fb in (
+        "https://download.vb-audio.com/Download_CABLE/VBCABLE_Driver_Pack46.zip",
+        "https://download.vb-audio.com/Download_CABLE/VBCABLE_Driver_Pack45.zip",
+    ):
+        if fb not in urls:
+            urls.append(fb)
+    return urls
+
+
+def _run_vbcable_install_worker():
+    import urllib.request
+    import zipfile
+    import tempfile
+    import platform
+    import shutil
+    import webbrowser
+
+    work_dir = os.path.join(tempfile.gettempdir(), "SoundX_VBCable")
+    zip_path = os.path.join(work_dir, "VBCABLE.zip")
+    extract_dir = os.path.join(work_dir, "extracted")
+    try:
+        os.makedirs(work_dir, exist_ok=True)
+        shutil.rmtree(extract_dir, ignore_errors=True)
+        os.makedirs(extract_dir, exist_ok=True)
+
+        downloaded = False
+        last_err = None
+        for url in _resolve_vbcable_urls():
+            try:
+                req = urllib.request.Request(
+                    url,
+                    headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) SoundXRouter/1.0.4"}
+                )
+                with urllib.request.urlopen(req, timeout=15) as resp, open(zip_path, "wb") as out_f:
+                    total = int(resp.headers.get("Content-Length") or 0)
+                    read_bytes = 0
+                    while True:
+                        chunk = resp.read(65536)
+                        if not chunk:
+                            break
+                        out_f.write(chunk)
+                        read_bytes += len(chunk)
+                        if total > 0:
+                            pct = 5 + int((read_bytes / total) * 80)
+                            _set_vbcable_state("downloading", min(85, pct))
+                if os.path.exists(zip_path) and os.path.getsize(zip_path) > 50000:
+                    downloaded = True
+                    break
+            except Exception as ex:
+                last_err = str(ex)
+
+        if not downloaded:
+            try:
+                webbrowser.open("https://vb-audio.com/Cable/")
+            except Exception:
+                pass
+            _set_vbcable_state("fallback_browser", 0, last_err or "Download failed")
+            return
+
+        _set_vbcable_state("extracting", 90)
+        base_real = os.path.realpath(extract_dir)
+        with zipfile.ZipFile(zip_path, "r") as zf:
+            for member in zf.infolist():
+                dest = os.path.realpath(os.path.join(extract_dir, member.filename))
+                if os.path.commonpath([base_real, dest]) != base_real:
+                    raise RuntimeError("Unsafe archive path detected")
+            zf.extractall(extract_dir)
+
+        is_64bit = platform.machine().endswith("64") or os.environ.get("PROCESSOR_ARCHITEW6432")
+        preferred_names = ["VBCABLE_Setup_x64.exe", "VBCABLE_Setup.exe"] if is_64bit else ["VBCABLE_Setup.exe", "VBCABLE_Setup_x64.exe"]
+        setup_exe = None
+        for pname in preferred_names:
+            for root_dir, _, files in os.walk(extract_dir):
+                for fname in files:
+                    if fname.lower() == pname.lower():
+                        setup_exe = os.path.join(root_dir, fname)
+                        break
+                if setup_exe:
+                    break
+            if setup_exe:
+                break
+
+        if not setup_exe:
+            try:
+                webbrowser.open("https://vb-audio.com/Cable/")
+            except Exception:
+                pass
+            _set_vbcable_state("fallback_browser", 0, "Setup executable not found inside archive")
+            return
+
+        rc = 0
+        if sys.platform.startswith("win"):
+            rc = int(ctypes.windll.shell32.ShellExecuteW(None, "runas", setup_exe, None, os.path.dirname(setup_exe), 1))
+        if rc > 32:
+            _set_vbcable_state("waiting", 100, None)
+        else:
+            _set_vbcable_state("uac_cancelled", 0, "Administrator elevation was cancelled")
+    except Exception as e:
+        _set_vbcable_state("error", 0, str(e))
+
+
+@app.route('/api/vbcable/install', methods=['POST'])
+def api_vbcable_install():
+    with _vbcable_lock:
+        stage = _vbcable_state["stage"]
+        if stage in ("downloading", "extracting"):
+            return jsonify(dict(_vbcable_state))
+        _vbcable_state["stage"] = "downloading"
+        _vbcable_state["progress"] = 5
+        _vbcable_state["error"] = None
+    threading.Thread(target=_run_vbcable_install_worker, daemon=True).start()
+    with _vbcable_lock:
+        return jsonify(dict(_vbcable_state))
+
+
+@app.route('/api/vbcable/status', methods=['GET'])
+def api_vbcable_status():
+    info = manager.refresh_audio_devices()
+    scan = info.get("scan", {})
+    vbcable_installed = bool(scan.get("has_vbcable"))
+    vbcable_in_registry = bool(scan.get("vbcable_in_registry"))
+    with _vbcable_lock:
+        if vbcable_installed:
+            _vbcable_state["stage"] = "installed"
+            _vbcable_state["progress"] = 100
+            _vbcable_state["error"] = None
+        state_copy = dict(_vbcable_state)
+    return jsonify({
+        "vbcable_installed": vbcable_installed,
+        "vbcable_in_registry": vbcable_in_registry,
+        "has_virtual_devices": bool(info.get("has_virtual_devices")),
+        "install_state": state_copy,
+        "soundx_info": info,
+        "devices": manager.get_devices(),
+        "host_apis": manager.get_host_apis(),
+    })
 
 
 @app.route('/api/mic/volume', methods=['POST'])

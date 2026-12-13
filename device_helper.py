@@ -195,10 +195,19 @@ def scan_virtual_audio_infrastructure():
 
     has_any_virtual = len(virtual_render_candidates) > 0 or len(virtual_capture_candidates) > 0
 
+    reg_eps = get_installed_registry_endpoints()
+    vbcable_in_registry = any(
+        any(tok in f"{ep.get('friendly_name', '')} {ep.get('interface_name', '')}".lower()
+            for tok in ("vb-audio", "vbaudio", "vbaudiovacwdm", "cable input", "cable output"))
+        and "sonar" not in f"{ep.get('friendly_name', '')} {ep.get('interface_name', '')}".lower()
+        for ep in (reg_eps.get("capture", []) + reg_eps.get("render", []))
+    )
+
     return {
         "has_virtual_devices": has_any_virtual,
         "has_soundx_custom": has_soundx_custom,
         "has_vbcable": has_vbcable,
+        "vbcable_in_registry": vbcable_in_registry,
         "has_sonar": has_sonar,
         "recommended_master_output": recommended_out,
         "discord_mic_name": "CABLE Output (VB-Audio Virtual Cable)",
