@@ -92,7 +92,7 @@
 
 ## 安装
 
-您只需前往 [Releases](https://github.com/eYushaa/SoundXRouter/releases) 下载并运行 `SoundXRouter-Setup.exe`，即可轻松完成 SoundX Router 的安装。
+您只需前往 [Releases](https://github.com/eYushaa/SoundXRouter/releases) 下载并运行 `SoundXRouter.exe`，即可轻松完成 SoundX Router 的安装。
 
 ---
 

@@ -92,7 +92,7 @@
 
 ## インストール
 
-[Releases](https://github.com/eYushaa/SoundXRouter/releases) ページから `SoundXRouter-Setup.exe` をダウンロードして実行するだけで、SoundX Router を簡単にインストールできます。
+[Releases](https://github.com/eYushaa/SoundXRouter/releases) ページから `SoundXRouter.exe` をダウンロードして実行するだけで、SoundX Router を簡単にインストールできます。
 
 ---
 

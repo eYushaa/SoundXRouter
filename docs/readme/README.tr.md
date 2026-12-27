@@ -92,7 +92,7 @@
 
 ## Kurulum
 
-SoundX Router'ı [Releases](https://github.com/eYushaa/SoundXRouter/releases) sayfasından `SoundXRouter-Setup.exe` dosyasını indirip çalıştırarak kolayca kurabilirsiniz.
+SoundX Router'ı [Releases](https://github.com/eYushaa/SoundXRouter/releases) sayfasından `SoundXRouter.exe` dosyasını indirip çalıştırarak kolayca kurabilirsiniz.
 
 ---
 

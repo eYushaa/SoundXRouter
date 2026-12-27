@@ -90,7 +90,7 @@
 
 ## Installation
 
-You can easily install SoundX Router simply by downloading and running `SoundXRouter-Setup.exe` from the [Releases](https://github.com/eYushaa/SoundXRouter/releases) page.
+You can easily install SoundX Router simply by downloading and running `SoundXRouter.exe` from the [Releases](https://github.com/eYushaa/SoundXRouter/releases) page.
 
 ---
 

@@ -98,7 +98,7 @@
 
 ## התקנה
 
-ניתן להתקין את SoundX Router בקלות פשוט על ידי הורדה והרצה של `SoundXRouter-Setup.exe` מדף ה-[Releases](https://github.com/eYushaa/SoundXRouter/releases).
+ניתן להתקין את SoundX Router בקלות פשוט על ידי הורדה והרצה של `SoundXRouter.exe` מדף ה-[Releases](https://github.com/eYushaa/SoundXRouter/releases).
 
 ---
 
