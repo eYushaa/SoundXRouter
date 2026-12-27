@@ -1,5 +1,5 @@
 /* ========================================================
-   SoundX Router V1.0.4 - Animated Onboarding Tutorial Controller
+   SoundX Router - Animated Onboarding Tutorial Controller
    ======================================================== */
 
 const TUT_TOTAL_STEPS = 6;
@@ -246,7 +246,7 @@ function buildStepHtml(stepIdx) {
                     </div>
                     <div class="tut-hub-node">
                         <strong>SoundX Router</strong>
-                        <span>V1.0.4</span>
+                        <span>${(document.querySelector('.version-badge') || {}).textContent || ''}</span>
                     </div>
                     <div class="tut-flow-wires">
                         <svg width="46" height="24" viewBox="0 0 46 24" aria-hidden="true">

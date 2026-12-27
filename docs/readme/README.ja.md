@@ -4,8 +4,8 @@
 
 **配信者・ゲーマー・クリエイター向けのスタジオ品質オーディオルーティング＆ミキシングツール。**
 
-[![Version](https://img.shields.io/badge/Version-V1.0.4-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+[![Version](https://img.shields.io/badge/Version-V1.0.5-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
+[![Rust](https://img.shields.io/badge/Rust-stable-orange.svg)](https://www.rust-lang.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](https://www.microsoft.com/windows)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/eYushaa/SoundXRouter)
 
@@ -22,6 +22,14 @@
 [Español](README.es.md)
 
 </div>
+
+---
+
+## V1.0.5 更新内容 (Changelog)
+
+- **Rust で書き直し：** SoundX Router は 135 MB から約 4 MB の単一ネイティブ実行ファイルになり、Python もローカル Web サーバーも不要です。
+- **ネイティブ WASAPI エンジン：** MME / DirectSound / WDM-KS の選択に代わり低遅延ドライバーに一本化。サンプルレートは Windows が自動変換し、デバイスは Windows の ID で記憶します。
+- **設定を引き継ぎ：** `config.json`、`presets.json`、`keybinds.json`、`sounds/` フォルダーはそのまま使えます。以前のドライバーとデバイスの選択は初回起動時に変換されます。
 
 ---
 
@@ -102,13 +110,14 @@
 
 ```text
 SoundXRouter/
-├── app.py                  # Flask API サーバー + フレームレス PyQt5 QtWebEngine ウィンドウ
-├── audio_manager.py        # デバイス検出・ルーティング統合・プリセット管理
-├── audio_engine.py         # sounddevice/numpy 低遅延ミキシングエンジン
-├── app_audio_manager.py    # プロセス別 WASAPI ループバック取得 (proctap + pycaw)
-├── device_helper.py        # Windows レジストリ＆オーディオエンドポイント補助
-├── hotkey_manager.py       # サウンドボード用グローバルホットキー管理
-├── requirements.txt        # Python 依存ライブラリ
+├── src/main.rs             # フレームレス WebView2 ウィンドウ
+├── src/api.rs              # ローカル UI API
+├── src/manager.rs          # デバイス検出・ルーティング統合・プリセット管理
+├── src/engine.rs           # WASAPI 低遅延ミキシングエンジン
+├── src/app_mixer.rs        # プロセス別 WASAPI ループバック取得
+├── src/devices.rs          # Windows レジストリ＆オーディオエンドポイント補助
+├── src/hotkeys.rs          # サウンドボード用グローバルホットキー管理
+├── Cargo.toml              # Rust 依存ライブラリ (cargo build --release)
 ├── templates/index.html    # スタジオ UI テンプレート
 ├── static/                 # モジュール CSS・テーマ・i18n・flex-gap ポリフィル・JS・logo.ico
 └── docs/                   # 10言語の README およびスクリーンショット

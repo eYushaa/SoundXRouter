@@ -4,8 +4,8 @@
 
 **The Ultimate Studio Audio Routing & Mixing Tool for Streamers, Gamers, and Creators.**
 
-[![Version](https://img.shields.io/badge/Version-V1.0.4-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+[![Version](https://img.shields.io/badge/Version-V1.0.5-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
+[![Rust](https://img.shields.io/badge/Rust-stable-orange.svg)](https://www.rust-lang.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](https://www.microsoft.com/windows)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/eYushaa/SoundXRouter)
 
@@ -22,6 +22,14 @@
 [Español](docs/readme/README.es.md)
 
 </div>
+
+---
+
+## What's New in V1.0.5
+
+- **Rewritten in Rust:** SoundX Router is now a single native executable of about 4 MB instead of 135 MB. It no longer needs Python or a local web server.
+- **Native WASAPI Audio Engine:** One low-latency driver replaces the MME / DirectSound / WDM-KS choice, Windows converts sample rates automatically, and devices are remembered by their Windows ID.
+- **Your Settings Carry Over:** `config.json`, `presets.json`, `keybinds.json` and the `sounds/` folder keep working; old driver and device selections are converted on first launch.
 
 ---
 
@@ -100,13 +108,14 @@ You can easily install SoundX Router simply by downloading and running `SoundXRo
 
 ```text
 SoundXRouter/
-├── app.py                  # Flask REST server + frameless PyQt5 QtWebEngine window
-├── audio_manager.py        # Device discovery, routing coordination & presets helper
-├── audio_engine.py         # Low-latency sounddevice/numpy stream & ambience mixing engine
-├── app_audio_manager.py    # Per-process WASAPI loopback capture (proctap + pycaw)
-├── device_helper.py        # Windows registry & audio endpoint helpers
-├── hotkey_manager.py       # Global soundboard keyboard shortcuts manager
-├── requirements.txt        # Python dependencies
+├── src/main.rs             # Frameless WebView2 window
+├── src/api.rs              # Local UI API
+├── src/manager.rs          # Device discovery, routing coordination & presets helper
+├── src/engine.rs           # Low-latency WASAPI stream & ambience mixing engine
+├── src/app_mixer.rs        # Per-process WASAPI loopback capture
+├── src/devices.rs          # Windows registry & audio endpoint helpers
+├── src/hotkeys.rs          # Global soundboard keyboard shortcuts manager
+├── Cargo.toml              # Rust dependencies (cargo build --release)
 ├── templates/index.html    # Single-page studio UI template
 ├── static/                 # Modular CSS, themes, i18n, flex-gap polyfill, JS & logo.ico
 └── docs/                   # Localized READMEs and release screenshots

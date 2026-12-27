@@ -4,8 +4,8 @@
 
 **L'outil studio de routage et de mixage audio multi-applications pour streamers, joueurs et créateurs.**
 
-[![Version](https://img.shields.io/badge/Version-V1.0.4-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+[![Version](https://img.shields.io/badge/Version-V1.0.5-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
+[![Rust](https://img.shields.io/badge/Rust-stable-orange.svg)](https://www.rust-lang.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](https://www.microsoft.com/windows)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/eYushaa/SoundXRouter)
 
@@ -22,6 +22,14 @@
 [Español](README.es.md)
 
 </div>
+
+---
+
+## Nouveautés de la V1.0.5 (Changelog)
+
+- **Réécrit en Rust :** SoundX Router est désormais un seul exécutable natif d'environ 4 Mo au lieu de 135 Mo, sans Python ni serveur web local.
+- **Moteur audio WASAPI natif :** Un pilote unique à faible latence remplace le choix MME / DirectSound / WDM-KS, Windows convertit automatiquement les fréquences et les périphériques sont mémorisés par leur identifiant Windows.
+- **Vos réglages sont conservés :** `config.json`, `presets.json`, `keybinds.json` et le dossier `sounds/` restent compatibles ; les anciens choix de pilote et de périphériques sont convertis au premier lancement.
 
 ---
 
@@ -102,13 +110,14 @@ Vous pouvez installer SoundX Router facilement en téléchargeant et en exécuta
 
 ```text
 SoundXRouter/
-├── app.py                  # Serveur Flask + fenêtre PyQt5 QtWebEngine sans bordure
-├── audio_manager.py        # Détection des périphériques, routage & gestion des préréglages
-├── audio_engine.py         # Moteur audio faible latence sounddevice/numpy
-├── app_audio_manager.py    # Capture WASAPI par processus (proctap + pycaw)
-├── device_helper.py        # Utilitaires registre Windows & points de terminaison audio
-├── hotkey_manager.py       # Gestionnaire global de raccourcis clavier du Soundboard
-├── requirements.txt        # Dépendances Python
+├── src/main.rs             # Fenêtre WebView2 sans bordure
+├── src/api.rs              # API locale de l'interface
+├── src/manager.rs          # Détection des périphériques, routage & gestion des préréglages
+├── src/engine.rs           # Moteur audio faible latence WASAPI
+├── src/app_mixer.rs        # Capture WASAPI par processus
+├── src/devices.rs          # Utilitaires registre Windows & points de terminaison audio
+├── src/hotkeys.rs          # Gestionnaire global de raccourcis clavier du Soundboard
+├── Cargo.toml              # Dépendances Rust (cargo build --release)
 ├── templates/index.html    # Modèle HTML principal de l'interface studio
 ├── static/                 # Modules CSS, thèmes, i18n, polyfill flex-gap, JS & logo.ico
 └── docs/                   # READMEs localisés et captures d'écran

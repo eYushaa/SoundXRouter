@@ -1666,40 +1666,12 @@ function minimizeApp() {
 }
 
 function initWindowControls() {
-    let isDragging = false;
-    let startX, startY;
-    let lastMoveTime = 0;
-
     if (!header) return;
-
     header.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
         if (e.target.closest('button') || e.target.closest('input') || e.target.closest('.nav-tab') || e.target.closest('.theme-picker') || e.target.closest('.lang-picker')) return;
-        isDragging = true;
-        startX = e.screenX;
-        startY = e.screenY;
-    });
-
-    document.addEventListener('mousemove', (e) => {
-        if (!isDragging) return;
-        const now = Date.now();
-        if (now - lastMoveTime < 10) return;
-        const dx = e.screenX - startX;
-        const dy = e.screenY - startY;
-        if (dx === 0 && dy === 0) return;
-
-        fetch('/api/window/move', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ dx: Math.round(dx), dy: Math.round(dy) })
-        });
-
-        startX = e.screenX;
-        startY = e.screenY;
-        lastMoveTime = now;
-    });
-
-    document.addEventListener('mouseup', () => {
-        isDragging = false;
+        // Windows moves the window itself from here on.
+        window.ipc.postMessage('drag');
     });
 }
 

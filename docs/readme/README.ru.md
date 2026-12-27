@@ -4,8 +4,8 @@
 
 **Студийный инструмент маршрутизации и микширования звука приложений для стримеров, геймеров и авторов.**
 
-[![Version](https://img.shields.io/badge/Version-V1.0.4-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+[![Version](https://img.shields.io/badge/Version-V1.0.5-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
+[![Rust](https://img.shields.io/badge/Rust-stable-orange.svg)](https://www.rust-lang.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](https://www.microsoft.com/windows)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/eYushaa/SoundXRouter)
 
@@ -22,6 +22,14 @@
 [Español](README.es.md)
 
 </div>
+
+---
+
+## Что нового в V1.0.5 (Changelog)
+
+- **Переписан на Rust:** SoundX Router теперь представляет собой один нативный файл размером около 4 МБ вместо 135 МБ и не требует Python или локального веб-сервера.
+- **Нативный аудиодвижок WASAPI:** Один драйвер с низкой задержкой заменяет выбор MME / DirectSound / WDM-KS, Windows сама преобразует частоты, а устройства запоминаются по идентификатору Windows.
+- **Настройки сохраняются:** `config.json`, `presets.json`, `keybinds.json` и папка `sounds/` продолжают работать; прежний выбор драйвера и устройств преобразуется при первом запуске.
 
 ---
 
@@ -102,13 +110,14 @@
 
 ```text
 SoundXRouter/
-├── app.py                  # Flask API-сервер + безрамочное окно PyQt5 QtWebEngine
-├── audio_manager.py        # Поиск устройств, координация маршрутизации и пресеты
-├── audio_engine.py         # Низколатентный движок микширования sounddevice/numpy
-├── app_audio_manager.py    # Захват WASAPI по процессам (proctap + pycaw)
-├── device_helper.py        # Помощники реестра Windows и аудиоустройств
-├── hotkey_manager.py       # Глобальные горячие клавиши Soundboard
-├── requirements.txt        # Зависимости Python
+├── src/main.rs             # Безрамочное окно WebView2
+├── src/api.rs              # Локальный API интерфейса
+├── src/manager.rs          # Поиск устройств, координация маршрутизации и пресеты
+├── src/engine.rs           # Низколатентный движок микширования WASAPI
+├── src/app_mixer.rs        # Захват WASAPI по процессам
+├── src/devices.rs          # Помощники реестра Windows и аудиоустройств
+├── src/hotkeys.rs          # Глобальные горячие клавиши Soundboard
+├── Cargo.toml              # Зависимости Rust (cargo build --release)
 ├── templates/index.html    # HTML-шаблон студийного интерфейса
 ├── static/                 # Модульные CSS, темы, i18n, polyfill flex-gap, JS и logo.ico
 └── docs/                   # Документация README на 10 языках и скриншоты

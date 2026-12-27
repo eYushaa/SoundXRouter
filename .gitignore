@@ -24,3 +24,9 @@ env/
 *.spec.bak
 .DS_Store
 Thumbs.db
+
+# Rust build output
+target/
+
+# Private updater module (never publish)
+updater/

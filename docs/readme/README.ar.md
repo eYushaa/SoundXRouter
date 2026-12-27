@@ -4,8 +4,8 @@
 
 **أداة استوديو متطورة لتوجيه ومزج صوت التطبيقات للبث المباشر والألعاب وصنّاع المحتوى على Windows.**
 
-[![Version](https://img.shields.io/badge/Version-V1.0.4-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+[![Version](https://img.shields.io/badge/Version-V1.0.5-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
+[![Rust](https://img.shields.io/badge/Rust-stable-orange.svg)](https://www.rust-lang.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](https://www.microsoft.com/windows)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/eYushaa/SoundXRouter)
 
@@ -26,6 +26,14 @@
 ---
 
 <div dir="rtl">
+
+## ما الجديد في الإصدار V1.0.5 (سجل التغييرات)
+
+- **إعادة كتابة بلغة Rust:** أصبح SoundX Router ملفاً تنفيذياً واحداً بحجم 4 ميغابايت تقريباً بدلاً من 135، دون الحاجة إلى Python أو خادم ويب محلي.
+- **محرك صوت WASAPI أصلي:** تعريف واحد منخفض التأخير يحل محل الاختيار بين MME و DirectSound و WDM-KS، ويحوّل Windows معدلات العينات تلقائياً، وتُحفظ الأجهزة بمعرّفها في Windows.
+- **إعداداتك محفوظة:** تستمر ملفات `config.json` و `presets.json` و `keybinds.json` ومجلد `sounds/` في العمل، وتُحوَّل اختيارات التعريف والأجهزة القديمة عند أول تشغيل.
+
+---
 
 ## ما الجديد في الإصدار V1.0.4 (سجل التغييرات)
 
@@ -110,13 +118,14 @@
 
 ```text
 SoundXRouter/
-├── app.py                  # Flask server + frameless PyQt5 QtWebEngine window
-├── audio_manager.py        # Device discovery, routing coordination & presets helper
-├── audio_engine.py         # Low-latency sounddevice/numpy stream & ambience engine
-├── app_audio_manager.py    # Per-process WASAPI loopback capture (proctap + pycaw)
-├── device_helper.py        # Windows registry & audio endpoint helpers
-├── hotkey_manager.py       # Global soundboard keyboard shortcuts manager
-├── requirements.txt        # Python dependencies
+├── src/main.rs             # Frameless WebView2 window
+├── src/api.rs              # Local UI API
+├── src/manager.rs          # Device discovery, routing coordination & presets helper
+├── src/engine.rs           # Low-latency WASAPI stream & ambience engine
+├── src/app_mixer.rs        # Per-process WASAPI loopback capture
+├── src/devices.rs          # Windows registry & audio endpoint helpers
+├── src/hotkeys.rs          # Global soundboard keyboard shortcuts manager
+├── Cargo.toml              # Rust dependencies (cargo build --release)
 ├── templates/index.html    # Single-page studio UI template
 ├── static/                 # Modular CSS, themes, i18n, flex-gap polyfill, JS & logo.ico
 └── docs/                   # Localized READMEs and screenshots

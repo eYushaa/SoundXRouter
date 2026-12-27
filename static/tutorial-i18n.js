@@ -1,5 +1,5 @@
 /* ========================================================
-   SoundX Router V1.0.4 - 10-Language Onboarding Tutorial i18n
+   SoundX Router - 10-Language Onboarding Tutorial i18n
    Supports: en, tr, de, fr, es, ru, zh, ja, ar, he
    ======================================================== */
 

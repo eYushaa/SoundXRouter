@@ -4,8 +4,8 @@
 
 **Yayıncılar, Oyuncular ve İçerik Üreticileri için Stüdyo Düzeyinde Ses Yönlendirme ve Miksleme Aracı.**
 
-[![Version](https://img.shields.io/badge/Version-V1.0.4-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+[![Version](https://img.shields.io/badge/Version-V1.0.5-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
+[![Rust](https://img.shields.io/badge/Rust-stable-orange.svg)](https://www.rust-lang.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](https://www.microsoft.com/windows)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/eYushaa/SoundXRouter)
 
@@ -22,6 +22,14 @@
 [Español](README.es.md)
 
 </div>
+
+---
+
+## V1.0.5 Sürüm Notları (Yenilikler)
+
+- **Rust ile Yeniden Yazıldı:** SoundX Router artık 135 MB yerine yaklaşık 4 MB'lık tek bir yerel exe. Python'a veya yerel web sunucusuna ihtiyaç duymaz.
+- **Yerel WASAPI Ses Motoru:** MME / DirectSound / WDM-KS seçiminin yerini tek bir düşük gecikmeli sürücü aldı; örnekleme hızlarını Windows otomatik dönüştürür ve aygıtlar Windows kimlikleriyle hatırlanır.
+- **Ayarlarınız Korunur:** `config.json`, `presets.json`, `keybinds.json` ve `sounds/` klasörü çalışmaya devam eder; eski sürücü ve aygıt seçimleri ilk açılışta dönüştürülür.
 
 ---
 
@@ -102,13 +110,14 @@ SoundX Router'ı [Releases](https://github.com/eYushaa/SoundXRouter/releases) sa
 
 ```text
 SoundXRouter/
-├── app.py                  # Flask API sunucusu + çerçevesiz PyQt5 QtWebEngine penceresi
-├── audio_manager.py        # Aygıt tarama, yönlendirme koordinasyonu ve preset yardımcıları
-├── audio_engine.py         # Düşük gecikmeli sounddevice/numpy ses ve ortam miks motoru
-├── app_audio_manager.py    # Süreç bazlı WASAPI loopback yakalama (proctap + pycaw)
-├── device_helper.py        # Windows kayıt defteri ve ses uç noktası yardımcıları
-├── hotkey_manager.py       # Global Soundboard klavye kısayolu yöneticisi
-├── requirements.txt        # Python bağımlılıkları
+├── src/main.rs             # Çerçevesiz WebView2 penceresi
+├── src/api.rs              # Yerel arayüz API'si
+├── src/manager.rs          # Aygıt tarama, yönlendirme koordinasyonu ve preset yardımcıları
+├── src/engine.rs           # Düşük gecikmeli WASAPI ses ve ortam miks motoru
+├── src/app_mixer.rs        # Süreç bazlı WASAPI loopback yakalama
+├── src/devices.rs          # Windows kayıt defteri ve ses uç noktası yardımcıları
+├── src/hotkeys.rs          # Global Soundboard klavye kısayolu yöneticisi
+├── Cargo.toml              # Rust bağımlılıkları (cargo build --release)
 ├── templates/index.html    # Ana uygulama arayüzü HTML şablonu
 ├── static/                 # Modüler CSS, temalar, i18n, flex-gap polyfill, JS ve logo.ico
 └── docs/                   # 10 dilde README belgeleri ve ekran görüntüleri

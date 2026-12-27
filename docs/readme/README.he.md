@@ -4,8 +4,8 @@
 
 **כלי אולפן מתקדם לניתוב ומיקס שמע בין אפליקציות עבור סטרימרים, גיימרים ויוצרים ב-Windows.**
 
-[![Version](https://img.shields.io/badge/Version-V1.0.4-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+[![Version](https://img.shields.io/badge/Version-V1.0.5-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
+[![Rust](https://img.shields.io/badge/Rust-stable-orange.svg)](https://www.rust-lang.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](https://www.microsoft.com/windows)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/eYushaa/SoundXRouter)
 
@@ -26,6 +26,14 @@
 ---
 
 <div dir="rtl">
+
+## מה חדש בגרסה V1.0.5 (Changelog)
+
+- **נכתב מחדש ב-Rust:** SoundX Router הוא כעת קובץ הפעלה יחיד של כ-4 MB במקום 135 MB, ללא צורך ב-Python או בשרת אינטרנט מקומי.
+- **מנוע שמע WASAPI מובנה:** דרייבר יחיד עם השהיה נמוכה מחליף את הבחירה בין MME, DirectSound ו-WDM-KS, ‏Windows ממיר קצבי דגימה אוטומטית וההתקנים נשמרים לפי מזהה Windows.
+- **ההגדרות נשמרות:** `config.json`, `presets.json`, `keybinds.json` והתיקייה `sounds/` ממשיכים לעבוד; בחירות דרייבר והתקנים ישנות מומרות בהפעלה הראשונה.
+
+---
 
 ## מה חדש בגרסה V1.0.4 (Changelog)
 
@@ -110,13 +118,14 @@
 
 ```text
 SoundXRouter/
-├── app.py                  # Flask server + frameless PyQt5 QtWebEngine window
-├── audio_manager.py        # Device discovery, routing coordination & presets helper
-├── audio_engine.py         # Low-latency sounddevice/numpy stream & ambience engine
-├── app_audio_manager.py    # Per-process WASAPI loopback capture (proctap + pycaw)
-├── device_helper.py        # Windows registry & audio endpoint helpers
-├── hotkey_manager.py       # Global soundboard keyboard shortcuts manager
-├── requirements.txt        # Python dependencies
+├── src/main.rs             # Frameless WebView2 window
+├── src/api.rs              # Local UI API
+├── src/manager.rs          # Device discovery, routing coordination & presets helper
+├── src/engine.rs           # Low-latency WASAPI stream & ambience engine
+├── src/app_mixer.rs        # Per-process WASAPI loopback capture
+├── src/devices.rs          # Windows registry & audio endpoint helpers
+├── src/hotkeys.rs          # Global soundboard keyboard shortcuts manager
+├── Cargo.toml              # Rust dependencies (cargo build --release)
 ├── templates/index.html    # Single-page studio UI template
 ├── static/                 # Modular CSS, themes, i18n, flex-gap polyfill, JS & logo.ico
 └── docs/                   # Localized READMEs and screenshots

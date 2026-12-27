@@ -4,8 +4,8 @@
 
 **面向主播、玩家与创作者的专业级 Windows 音频路由与多应用混音工具。**
 
-[![Version](https://img.shields.io/badge/Version-V1.0.4-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+[![Version](https://img.shields.io/badge/Version-V1.0.5-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
+[![Rust](https://img.shields.io/badge/Rust-stable-orange.svg)](https://www.rust-lang.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](https://www.microsoft.com/windows)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/eYushaa/SoundXRouter)
 
@@ -22,6 +22,14 @@
 [Español](README.es.md)
 
 </div>
+
+---
+
+## V1.0.5 更新日志 (Changelog)
+
+- **使用 Rust 重写：** SoundX Router 现在是约 4 MB 的单个原生可执行文件（此前为 135 MB），不再需要 Python 或本地 Web 服务器。
+- **原生 WASAPI 音频引擎：** 单一低延迟驱动取代 MME / DirectSound / WDM-KS 选项，采样率由 Windows 自动转换，设备按其 Windows ID 记忆。
+- **保留原有设置：** `config.json`、`presets.json`、`keybinds.json` 和 `sounds/` 文件夹可继续使用；旧的驱动和设备选择会在首次启动时转换。
 
 ---
 
@@ -102,13 +110,14 @@
 
 ```text
 SoundXRouter/
-├── app.py                  # Flask API 服务 + PyQt5 无边框 QtWebEngine 窗口
-├── audio_manager.py        # 设备发现、路由调度与预设管理
-├── audio_engine.py         # 基于 sounddevice/numpy 的低延迟混音引擎
-├── app_audio_manager.py    # 按进程 WASAPI 回环音频捕获 (proctap + pycaw)
-├── device_helper.py        # Windows 注册表与音频端点辅助模块
-├── hotkey_manager.py       # 音效板全局快捷键管理
-├── requirements.txt        # Python 依赖列表
+├── src/main.rs             # 无边框 WebView2 窗口
+├── src/api.rs              # 本地界面 API
+├── src/manager.rs          # 设备发现、路由调度与预设管理
+├── src/engine.rs           # 基于 WASAPI 的低延迟混音引擎
+├── src/app_mixer.rs        # 按进程 WASAPI 回环音频捕获
+├── src/devices.rs          # Windows 注册表与音频端点辅助模块
+├── src/hotkeys.rs          # 音效板全局快捷键管理
+├── Cargo.toml              # Rust 依赖 (cargo build --release)
 ├── templates/index.html    # 工作室单页界面模板
 ├── static/                 # 模块化 CSS、主题、多语言、flex-gap 兼容、JS 与 logo.ico
 └── docs/                   # 10 种语言 README 文档与截图

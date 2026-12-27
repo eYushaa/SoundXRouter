@@ -4,8 +4,8 @@
 
 **Das moderne Studio-Tool für Audio-Routing & Multi-App-Mixing unter Windows.**
 
-[![Version](https://img.shields.io/badge/Version-V1.0.4-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+[![Version](https://img.shields.io/badge/Version-V1.0.5-blueviolet)](https://github.com/eYushaa/SoundXRouter/releases/latest)
+[![Rust](https://img.shields.io/badge/Rust-stable-orange.svg)](https://www.rust-lang.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](https://www.microsoft.com/windows)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/eYushaa/SoundXRouter)
 
@@ -22,6 +22,14 @@
 [Español](README.es.md)
 
 </div>
+
+---
+
+## Neuheiten in V1.0.5 (Changelog)
+
+- **In Rust neu geschrieben:** SoundX Router ist jetzt eine einzelne native EXE mit rund 4 MB statt 135 MB und benötigt weder Python noch einen lokalen Webserver.
+- **Native WASAPI-Audio-Engine:** Ein latenzarmer Treiber ersetzt die Auswahl MME / DirectSound / WDM-KS, Windows wandelt Abtastraten automatisch um, und Geräte werden über ihre Windows-ID gemerkt.
+- **Einstellungen bleiben erhalten:** `config.json`, `presets.json`, `keybinds.json` und der Ordner `sounds/` funktionieren weiter; alte Treiber- und Geräteauswahlen werden beim ersten Start umgewandelt.
 
 ---
 
@@ -102,13 +110,14 @@ Sie können SoundX Router ganz einfach installieren, indem Sie `SoundXRouter-Set
 
 ```text
 SoundXRouter/
-├── app.py                  # Flask-API-Server + rahmenloses PyQt5-QtWebEngine-Fenster
-├── audio_manager.py        # Geräteerkennung, Routing-Koordination & Presets
-├── audio_engine.py         # Latenzarme sounddevice/numpy-Audio- und Mix-Engine
-├── app_audio_manager.py    # Prozessspezifische WASAPI-Loopback-Erfassung (proctap + pycaw)
-├── device_helper.py        # Windows-Registry- & Audiogeräte-Hilfsfunktionen
-├── hotkey_manager.py       # Globale Tastenkombinationen für das Soundboard
-├── requirements.txt        # Python-Abhängigkeiten
+├── src/main.rs             # Rahmenloses WebView2-Fenster
+├── src/api.rs              # Lokale UI-API
+├── src/manager.rs          # Geräteerkennung, Routing-Koordination & Presets
+├── src/engine.rs           # Latenzarme WASAPI-Audio- und Mix-Engine
+├── src/app_mixer.rs        # Prozessspezifische WASAPI-Loopback-Erfassung
+├── src/devices.rs          # Windows-Registry- & Audiogeräte-Hilfsfunktionen
+├── src/hotkeys.rs          # Globale Tastenkombinationen für das Soundboard
+├── Cargo.toml              # Rust-Abhängigkeiten (cargo build --release)
 ├── templates/index.html    # UI-Vorlage der Studio-Oberfläche
 ├── static/                 # CSS-Module, Themes, i18n, Flex-Gap-Polyfill, JS & logo.ico
 └── docs/                   # Mehrsprachige READMEs und Screenshots
